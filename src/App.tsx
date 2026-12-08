@@ -195,13 +195,16 @@ export default function App() {
   const copyLineup = () => {
     if (!currentRound) return
     void handleCopy(
-      buildLineupText(state.title, state.date, state.players, state.settings, currentRound, state.currentRound),
+      buildLineupText(state.title.trim() || '피클볼 모임', state.date, state.players, state.settings, currentRound, state.currentRound),
       '대진표',
     )
   }
 
   const copyResult = () => {
-    void handleCopy(buildResultText(state.title, state.date, state.players, state.settings, state.rounds), '결과·순위')
+    void handleCopy(
+      buildResultText(state.title.trim() || '피클볼 모임', state.date, state.players, state.settings, state.rounds),
+      '결과·순위',
+    )
   }
 
   return (
