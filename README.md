@@ -31,7 +31,11 @@ npx esbuild scripts/check-schedule.ts --bundle --format=esm --platform=node --ou
 
 ## 배포
 
-`main` 브랜치에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 자동 배포합니다.
+빌드 결과를 `gh-pages` 브랜치에 올려 GitHub Pages에서 서비스합니다.
+
+```bash
+sh scripts/deploy-gh-pages.sh
+```
 
 - React 18 + TypeScript + Vite
 - GitHub Pages base path: `/pickleball-match/`
