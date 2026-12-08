@@ -37,5 +37,7 @@ npx esbuild scripts/check-schedule.ts --bundle --format=esm --platform=node --ou
 sh scripts/deploy-gh-pages.sh
 ```
 
+자동 배포 워크플로는 `ci/deploy.yml`에 있습니다. 이 파일을 `.github/workflows/deploy.yml`로 옮겨 저장소에 추가하고 Pages 소스를 "GitHub Actions"로 바꾸면 `main` 푸시 시 자동 배포로 전환됩니다.
+
 - React 18 + TypeScript + Vite
 - GitHub Pages base path: `/pickleball-match/`
