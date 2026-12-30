@@ -1,5 +1,6 @@
 import type { Player, Round, Settings } from '../types'
 import { computeStats } from './stats'
+import { Clipboard } from '@apps-in-toss/web-framework'
 
 const MODE_LABEL: Record<Settings['mode'], string> = {
   doubles: '복식',
@@ -86,6 +87,9 @@ export function buildResultText(
 }
 
 export async function copyText(text: string): Promise<boolean> {
+  if (window.location.hostname.endsWith('.tossmini.com')) {
+    try { await Clipboard.setText(text); return true } catch { return false }
+  }
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text)
