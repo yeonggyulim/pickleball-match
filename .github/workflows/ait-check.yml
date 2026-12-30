@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ait-pickleball-check
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,14 +20,20 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - name: Verify bundle exists
+        run: test -n "$(find . -path ./node_modules -prune -o -name '*.ait' -print -quit)"
+      - name: Install test and rendering tools
+        run: npm install --no-save --package-lock=false --no-audit --no-fund @resvg/resvg-js@2.6.2 playwright@1.51.1
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/check-ait-mobile.mjs
       - name: Render 600px icon
-        run: |
-          npm exec --yes --package=@resvg/resvg-js@2.6.2 -- node -e "console.log('Icon source retained for rasterization in release step')"
+        run: node -e "const fs=require('fs');const {Resvg}=require('@resvg/resvg-js');fs.writeFileSync('assets/ait-icon.png',new Resvg(fs.readFileSync('assets/ait-icon.svg')).render().asPng())"
       - uses: actions/upload-artifact@v4
         with:
           name: pickleball-ait
           path: |
             **/*.ait
             !node_modules/**
-            assets/ait-icon.svg
+            assets/ait-icon.png
+            ait-preview-*.png
           if-no-files-found: error
