@@ -10,13 +10,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
@@ -24,11 +24,12 @@ jobs:
         run: test -n "$(find . -path ./node_modules -prune -o -name '*.ait' -print -quit)"
       - name: Install test and rendering tools
         run: npm install --no-save --package-lock=false --no-audit --no-fund @resvg/resvg-js@2.6.2 playwright@1.51.1
-      - run: npx playwright install chromium --with-deps
-      - run: node scripts/check-ait-mobile.mjs
       - name: Render 600px icon
         run: node -e "const fs=require('fs');const {Resvg}=require('@resvg/resvg-js');fs.writeFileSync('assets/ait-icon.png',new Resvg(fs.readFileSync('assets/ait-icon.svg')).render().asPng())"
+      - run: npx playwright install chromium --with-deps
+      - run: node scripts/check-ait-mobile.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: pickleball-ait
           path: |
