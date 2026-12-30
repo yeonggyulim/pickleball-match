@@ -48,10 +48,12 @@ export default function ScheduleScreen({
   }
 
   const complete = isRoundComplete(currentRound)
+  const canSwap = !currentRound.matches.some((m) => m.done || m.scoreA > 0 || m.scoreB > 0)
+  const swapping = swapMode && canSwap
   const restingCount = currentRound.resting.length
 
   const tapPlayer = (id: string) => {
-    if (!swapMode) return
+    if (!swapping) return
     if (!selected) {
       setSelected(id)
       return
@@ -73,10 +75,10 @@ export default function ScheduleScreen({
     <button
       key={id}
       type="button"
-      className={`player-chip ${swapMode ? 'tappable' : ''} ${selected === id ? 'selected' : ''}`}
+      className={`player-chip ${swapping ? 'tappable' : ''} ${selected === id ? 'selected' : ''}`}
       onClick={() => tapPlayer(id)}
-      disabled={!swapMode}
-      aria-label={swapMode ? `${nameOf(id)} 선택` : nameOf(id)}
+      disabled={!swapping}
+      aria-label={swapping ? `${nameOf(id)} 선택` : nameOf(id)}
     >
       {nameOf(id)}
     </button>
@@ -84,19 +86,19 @@ export default function ScheduleScreen({
 
   return (
     <div className="screen stack">
-      <RoundTabs rounds={rounds} current={index} onSelect={onSelectRound} />
+      <RoundTabs rounds={rounds} current={index} onSelect={(next) => { setSwapMode(false); setSelected(null); onSelectRound(next) }} />
 
       <div className="round-head">
         <div className="round-title">
           <h2>{index + 1}라운드</h2>
           {complete ? <span className="pill win">완료</span> : <span className="pill">진행 중</span>}
         </div>
-        <button type="button" className={`btn btn-mini ${swapMode ? 'btn-primary' : 'btn-ghost'}`} onClick={toggleSwap}>
-          {swapMode ? '완료' : '↔ 자리 바꾸기'}
+        <button type="button" className={`btn btn-mini ${swapping ? 'btn-primary' : 'btn-ghost'}`} onClick={toggleSwap} disabled={!canSwap}>
+          {swapping ? '완료' : '↔ 자리 바꾸기'}
         </button>
       </div>
 
-      {swapMode && (
+      {swapping && (
         <div className="swap-hint">
           {selected ? `${nameOf(selected)} 선택됨 — 바꿀 상대를 탭하세요` : '자리를 바꿀 두 선수를 차례로 탭하세요'}
         </div>
