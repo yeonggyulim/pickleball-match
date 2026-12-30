@@ -8,7 +8,7 @@ import ScoreScreen from './screens/ScoreScreen'
 import RankScreen from './screens/RankScreen'
 import './styles.css'
 
-const STORAGE_KEY = 'pickleball-match-v1'
+const STORAGE_KEY = 'haruhankan-pickleball-match-v1'
 
 export const DEFAULT_SETTINGS: Settings = { courts: 2, mode: 'doubles', targetScore: 11 }
 
@@ -59,6 +59,7 @@ export default function App() {
   const [state, setState] = useState<SavedState>(loadState)
   const [tab, setTab] = useState<Tab>(() => (state.rounds.length > 0 ? 'schedule' : 'setup'))
   const [toast, setToast] = useState<string | null>(null)
+  const [copyFallback, setCopyFallback] = useState<string | null>(null)
   const toastTimer = useRef<number | null>(null)
 
   useEffect(() => {
@@ -81,7 +82,8 @@ export default function App() {
 
   const handleCopy = async (text: string, label: string) => {
     const ok = await copyText(text)
-    showToast(ok ? `${label} 복사 완료! 카톡에 붙여넣으세요` : '복사가 막혔어요. 내용을 길게 눌러 복사해 주세요')
+    setCopyFallback(ok ? null : text)
+    showToast(ok ? `${label} 복사 완료! 카톡에 붙여넣으세요` : '복사할 내용을 아래에 표시했어요')
   }
 
   const setPlayers = (players: SavedState['players']) => {
@@ -93,6 +95,16 @@ export default function App() {
       return
     }
     setState((s) => ({ ...s, players }))
+  }
+
+  const setSettings = (settings: Settings) => {
+    if (state.settings.courts === settings.courts && state.settings.mode === settings.mode && state.settings.targetScore === settings.targetScore) return
+    if (state.rounds.length > 0) {
+      if (!window.confirm('경기 설정을 바꾸면 기존 대진표와 점수가 초기화됩니다. 계속할까요?')) return
+      setState((s) => ({ ...s, settings, rounds: [], currentRound: 0 }))
+      return
+    }
+    setState((s) => ({ ...s, settings }))
   }
 
   const startSchedule = (roundCount: number) => {
@@ -123,7 +135,7 @@ export default function App() {
   const regenerateRound = (index: number) => {
     const round = state.rounds[index]
     if (!round) return
-    if (round.matches.some((m) => m.done)) {
+    if (round.matches.some((m) => m.done || m.scoreA > 0 || m.scoreB > 0)) {
       const ok = window.confirm('이 라운드의 입력된 점수가 지워집니다. 다시 짤까요?')
       if (!ok) return
     }
@@ -137,6 +149,11 @@ export default function App() {
   }
 
   const handleSwap = (roundIndex: number, a: string, b: string) => {
+    const round = state.rounds[roundIndex]
+    if (!round || round.matches.some((m) => m.done || m.scoreA > 0 || m.scoreB > 0)) {
+      showToast('점수를 입력한 라운드는 자리를 바꿀 수 없어요')
+      return
+    }
     setState((s) => ({
       ...s,
       rounds: s.rounds.map((r, i) => (i === roundIndex ? swapPlayers(r, a, b) : r)),
@@ -151,7 +168,7 @@ export default function App() {
         return {
           ...round,
           matches: round.matches.map((m) => {
-            if (m.id !== matchId) return m
+            if (m.id !== matchId || m.done) return m
             const key = side === 'A' ? 'scoreA' : 'scoreB'
             const value = Math.min(99, Math.max(0, m[key] + delta))
             return { ...m, [key]: value }
@@ -231,7 +248,7 @@ export default function App() {
             state={state}
             onChangeTitle={(title) => setState((s) => ({ ...s, title }))}
             onChangePlayers={setPlayers}
-            onChangeSettings={(settings) => setState((s) => ({ ...s, settings }))}
+            onChangeSettings={setSettings}
             onStart={startSchedule}
           />
         )}
@@ -264,6 +281,13 @@ export default function App() {
 
         {tab === 'rank' && (
           <RankScreen state={state} onCopyResult={copyResult} onReset={resetMeetup} onGoSetup={() => setTab('setup')} />
+        )}
+        {copyFallback && (
+          <section className="copy-panel" aria-label="복사할 내용">
+            <h2>복사할 내용</h2>
+            <textarea className="textarea" readOnly rows={8} value={copyFallback} aria-label="결과 또는 대진표 텍스트" onFocus={(e) => e.currentTarget.select()} />
+            <button type="button" className="btn btn-outline" onClick={() => setCopyFallback(null)}>닫기</button>
+          </section>
         )}
       </main>
 
