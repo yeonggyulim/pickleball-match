@@ -1,16 +1,16 @@
 :root {
-  color-scheme: dark;
-  --bg: #0b0e10;
-  --card: #151b1d;
-  --card-2: #1b2225;
-  --line: #293336;
-  --line-soft: rgba(255, 255, 255, 0.06);
-  --text: #eef4ec;
-  --muted: #93a39f;
-  --lime: #c9f75e;
-  --lime-ink: #17200a;
-  --lime-soft: rgba(201, 247, 94, 0.14);
-  --coral: #ff7d6b;
+  color-scheme: light;
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --card-2: #eff4f2;
+  --line: #d4e0dc;
+  --line-soft: rgba(23, 40, 34, 0.10);
+  --text: #172822;
+  --muted: #52645d;
+  --lime: #176c4c;
+  --lime-ink: #ffffff;
+  --lime-soft: rgba(23, 108, 76, 0.14);
+  --coral: #b8372e;
 }
 
 * {
@@ -27,7 +27,7 @@ body,
 body {
   margin: 0;
   background:
-    radial-gradient(120% 50% at 50% -10%, rgba(201, 247, 94, 0.1), transparent 62%) no-repeat,
+    radial-gradient(120% 50% at 50% -10%, rgba(23, 108, 76, 0.1), transparent 62%) no-repeat,
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
@@ -71,7 +71,7 @@ button:disabled {
   justify-content: space-between;
   gap: 12px;
   padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
-  background: rgba(11, 14, 16, 0.82);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line-soft);
@@ -93,7 +93,7 @@ button:disabled {
   border-radius: 12px;
   font-size: 21px;
   background: var(--lime-soft);
-  border: 1px solid rgba(201, 247, 94, 0.22);
+  border: 1px solid rgba(23, 108, 76, 0.22);
 }
 
 .brand-text {
@@ -150,11 +150,11 @@ button:disabled {
 }
 
 .card {
-  background: linear-gradient(180deg, #171e20, #131819);
+  background: linear-gradient(180deg, #ffffff, #ffffff);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 16px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 26px rgba(20, 52, 42, 0.07);
 }
 
 .card-head {
@@ -211,7 +211,7 @@ button:disabled {
 .input,
 .textarea {
   width: 100%;
-  background: #0e1315;
+  background: #f7faf9;
   border: 1px solid var(--line);
   border-radius: 12px;
   color: var(--text);
@@ -224,7 +224,7 @@ button:disabled {
 
 .input:focus,
 .textarea:focus {
-  border-color: rgba(201, 247, 94, 0.55);
+  border-color: rgba(23, 108, 76, 0.55);
 }
 
 .textarea {
@@ -235,7 +235,7 @@ button:disabled {
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #6c7c7a;
+  color: #64756f;
 }
 
 .field {
@@ -285,7 +285,7 @@ button:disabled {
 .btn-primary {
   background: var(--lime);
   color: var(--lime-ink);
-  box-shadow: 0 6px 18px rgba(201, 247, 94, 0.18);
+  box-shadow: 0 6px 18px rgba(23, 108, 76, 0.18);
 }
 
 .btn-ghost {
@@ -306,7 +306,7 @@ button:disabled {
   border-radius: 14px;
   background: var(--lime);
   color: var(--lime-ink);
-  box-shadow: 0 10px 26px rgba(201, 247, 94, 0.2);
+  box-shadow: 0 10px 26px rgba(23, 108, 76, 0.2);
 }
 
 .btn-mini {
@@ -324,12 +324,12 @@ button:disabled {
   border-radius: 12px;
   background: var(--lime-soft);
   color: var(--lime);
-  border: 1px solid rgba(201, 247, 94, 0.35);
+  border: 1px solid rgba(23, 108, 76, 0.35);
 }
 
 .btn-complete:disabled {
-  background: #1a2224;
-  color: #5f6d6d;
+  background: #eef2f0;
+  color: #65756d;
   border-color: transparent;
   opacity: 1;
 }
@@ -387,7 +387,7 @@ button:disabled {
   display: flex;
   gap: 4px;
   padding: 4px;
-  background: #0e1315;
+  background: #f7faf9;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
@@ -407,7 +407,7 @@ button:disabled {
 .seg-btn.active {
   background: var(--lime-soft);
   color: var(--lime);
-  box-shadow: inset 0 0 0 1px rgba(201, 247, 94, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(23, 108, 76, 0.35);
 }
 
 .stepper {
@@ -415,7 +415,7 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: #0e1315;
+  background: #f7faf9;
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 4px;
@@ -485,7 +485,7 @@ button:disabled {
 }
 
 .round-tab.active.complete .round-tab-dot {
-  background: rgba(23, 32, 10, 0.55);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 .round-head {
@@ -522,18 +522,18 @@ button:disabled {
 .pill.win {
   color: var(--lime);
   background: var(--lime-soft);
-  border-color: rgba(201, 247, 94, 0.3);
+  border-color: rgba(23, 108, 76, 0.3);
 }
 
 .pill.lose {
   color: var(--coral);
-  background: rgba(255, 125, 107, 0.12);
-  border-color: rgba(255, 125, 107, 0.3);
+  background: rgba(184, 55, 46, 0.12);
+  border-color: rgba(184, 55, 46, 0.3);
 }
 
 .swap-hint {
   background: var(--lime-soft);
-  border: 1px solid rgba(201, 247, 94, 0.3);
+  border: 1px solid rgba(23, 108, 76, 0.3);
   color: var(--lime);
   border-radius: 12px;
   padding: 10px 12px;
@@ -543,14 +543,14 @@ button:disabled {
 
 /* ---------- 대진표 카드 ---------- */
 .court-card {
-  background: linear-gradient(180deg, #171e20, #131819);
+  background: linear-gradient(180deg, #ffffff, #ffffff);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 14px;
 }
 
 .court-card.done {
-  border-color: rgba(201, 247, 94, 0.22);
+  border-color: rgba(23, 108, 76, 0.22);
 }
 
 .court-head {
@@ -594,7 +594,7 @@ button:disabled {
   padding: 9px 8px;
   border-radius: 10px;
   border: 1px solid transparent;
-  background: #1f282b;
+  background: #eaf3ed;
   color: var(--text);
   font-size: 15px;
   font-weight: 600;
@@ -654,20 +654,20 @@ button:disabled {
   width: auto;
   padding: 6px 10px;
   font-size: 13.5px;
-  background: #1a2225;
+  background: #eef4f2;
   color: var(--muted);
 }
 
 /* ---------- 스코어보드 ---------- */
 .score-card {
-  background: linear-gradient(180deg, #171e20, #121719);
+  background: linear-gradient(180deg, #ffffff, #ffffff);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 14px;
 }
 
 .score-card.done {
-  border-color: rgba(201, 247, 94, 0.24);
+  border-color: rgba(23, 108, 76, 0.24);
 }
 
 .score-grid {
@@ -684,13 +684,13 @@ button:disabled {
   gap: 6px;
   padding: 10px 8px;
   border-radius: 14px;
-  background: #0f1517;
+  background: #f2f7f4;
   border: 1px solid var(--line-soft);
 }
 
 .team-score.winner {
   background: var(--lime-soft);
-  border-color: rgba(201, 247, 94, 0.3);
+  border-color: rgba(23, 108, 76, 0.3);
 }
 
 .team-name {
@@ -730,7 +730,7 @@ button:disabled {
   height: 32px;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: #1a2225;
+  background: #eef4f2;
   color: var(--muted);
   font-size: 17px;
   font-weight: 700;
@@ -764,7 +764,7 @@ button:disabled {
   align-self: center;
   font-size: 24px;
   font-weight: 800;
-  color: #4a5758;
+  color: #65756d;
 }
 
 .score-foot {
@@ -791,7 +791,7 @@ button:disabled {
   justify-content: space-between;
   gap: 10px;
   background: var(--lime-soft);
-  border: 1px solid rgba(201, 247, 94, 0.3);
+  border: 1px solid rgba(23, 108, 76, 0.3);
   color: var(--lime);
   border-radius: 14px;
   padding: 12px 14px;
@@ -881,15 +881,15 @@ button:disabled {
 }
 
 .top-1 td {
-  background: rgba(201, 247, 94, 0.08);
+  background: rgba(23, 108, 76, 0.08);
 }
 
 .top-2 td {
-  background: rgba(201, 247, 94, 0.045);
+  background: rgba(23, 108, 76, 0.045);
 }
 
 .top-3 td {
-  background: rgba(201, 247, 94, 0.025);
+  background: rgba(23, 108, 76, 0.025);
 }
 
 .num-win {
@@ -954,7 +954,7 @@ button:disabled {
   max-width: 600px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: rgba(11, 14, 16, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--line-soft);
@@ -1000,13 +1000,13 @@ button:disabled {
   max-width: min(90vw, 420px);
   padding: 11px 18px;
   border-radius: 999px;
-  background: #1e2a12;
-  border: 1px solid rgba(201, 247, 94, 0.4);
+  background: #e5f4ea;
+  border: 1px solid rgba(23, 108, 76, 0.4);
   color: var(--lime);
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgba(20, 52, 42, 0.16);
   animation: toast-in 0.2s ease-out;
 }
 
@@ -1026,3 +1026,13 @@ button:disabled {
     font-size: 18px;
   }
 }
+
+/* WebView small screens and focus */
+.grow, .team-score { min-width: 0; }
+.row { flex-wrap: wrap; }
+.score-grid, .teams { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #176c4c; outline-offset: 2px; }
+.nav-btn { min-height: 52px; }
+@media (max-width: 360px) { .main { padding-left: 12px; padding-right: 12px; } .score { font-size: 36px; } .score-line { gap: 4px; } .minus { width: 28px; height: 28px; } .seg-btn { min-width: 0; } }
+.copy-panel { display: grid; gap: 12px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+.copy-panel textarea { min-height: 160px; }
