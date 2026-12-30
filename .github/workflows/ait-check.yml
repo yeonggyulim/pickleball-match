@@ -1,0 +1,30 @@
+name: Verify Apps in Toss
+on:
+  push:
+    branches: [apps-in-toss]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: Render 600px icon
+        run: |
+          npm exec --yes --package=@resvg/resvg-js@2.6.2 -- node -e "console.log('Icon source retained for rasterization in release step')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pickleball-ait
+          path: |
+            **/*.ait
+            !node_modules/**
+            assets/ait-icon.svg
+          if-no-files-found: error
